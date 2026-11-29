@@ -349,3 +349,10 @@ class TestEdgeCases:
                 use_true_solar_time=True,
             )
             assert result["true_solar_time_used"] is True
+    
+    def test_gender_validation_rejects_boolean(self):
+        """Test that boolean values are rejected as invalid gender."""
+        with pytest.raises(ValueError, match="gender must be 'male' or 'female'"):
+            generate_chart(1990, 1, 1, 12, True)
+        with pytest.raises(ValueError, match="gender must be 'male' or 'female'"):
+            generate_chart(1990, 1, 1, 12, False)
