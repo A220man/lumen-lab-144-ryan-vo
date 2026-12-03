@@ -227,7 +227,7 @@ async def me(
     """
     # Read auth cookie
     auth_cookie = request.cookies.get("lumen_lab_auth")
-    if not auth_cookie:
+    if not auth_cookie or not auth_cookie.strip():
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Authentication required",

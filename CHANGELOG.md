@@ -1,8 +1,13 @@
 # Changelog
 
-## 1.8.0 — work-in-progress checkpoint
+## 1.9.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.8.1 — work-in-progress checkpoint
+
+### Fixed
+- Auth routes: /auth/me endpoint now properly handles whitespace-only auth cookies, returning 401 instead of accepting invalid session
 
 ## 1.7.0 — work-in-progress checkpoint
 
