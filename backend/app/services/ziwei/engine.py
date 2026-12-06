@@ -1,7 +1,7 @@
 """Ziwei Doushu engine service - main entry point for chart generation."""
 
 from typing import Optional
-from datetime import datetime
+from datetime import datetime, timezone
 
 from app.services.ziwei.calculations import generate_chart
 from app.services.ziwei.true_solar_time import calculate_true_solar_time
@@ -54,7 +54,7 @@ class ZiweiEngine:
             shen_gong=result["shen_gong"],
             palaces=palaces,
             true_solar_time_used=result["true_solar_time_used"],
-            calculated_at=datetime.utcnow(),
+            calculated_at=datetime.now(timezone.utc),
         )
     
     def calculate_true_solar_time_preview(

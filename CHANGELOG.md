@@ -1,8 +1,15 @@
 # Changelog
 
-## 1.9.0 — work-in-progress checkpoint
+## 1.10.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.9.0 — work-in-progress checkpoint
+Partial code published for continued development. Known issues: STATUS.md.
+
+### Fixed
+- Fixed `datetime.utcnow()` deprecation warning in engine: replaced with `datetime.now(timezone.utc)`
+- No behavioral change; maintenance improvement for Python version compatibility
 
 ## 1.8.1 — work-in-progress checkpoint
 
