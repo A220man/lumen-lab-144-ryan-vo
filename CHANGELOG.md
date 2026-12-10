@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.10.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -9,6 +13,10 @@ Partial code published for continued development. Known issues: STATUS.md.
 
 ### Fixed
 - Fixed `datetime.utcnow()` deprecation warning in engine: replaced with `datetime.now(timezone.utc)`
+
+### Added
+- Added MINUTES_PER_DEGREE constant to true_solar_time.py for longitude correction clarity
+- Added test_date_line_longitude test for date line longitude edge case in true solar time calculation
 - No behavioral change; maintenance improvement for Python version compatibility
 
 ## 1.8.1 — work-in-progress checkpoint

@@ -7,6 +7,7 @@ from datetime import datetime, timedelta
 from math import sin, cos, radians, degrees, atan2
 
 # Earth's orbital parameters for equation of time (NOAA algorithm)
+MINUTES_PER_DEGREE = 4  # minutes per degree of longitude for calculation
 def equation_of_time(dt: datetime) -> float:
     """Calculate equation of time in minutes (NOAA Solar Calculator algorithm).
     
@@ -90,9 +91,10 @@ def calculate_true_solar_time(
     """
     # Standard meridian for the timezone
     standard_meridian = timezone_offset * 15.0
+# Longitude correction: 4 minutes per degree of longitude
     
     # Longitude correction: 4 minutes per degree
-    longitude_correction = (longitude - standard_meridian) * 4.0  # minutes
+    longitude_correction = (longitude - standard_meridian) * MINUTES_PER_DEGREE  # minutes
     
     # Equation of time correction
     eot = equation_of_time(dt)  # minutes

@@ -78,6 +78,26 @@ class TestTrueSolarTime:
         assert true_solar != dt
 
 
+
+
+    def test_date_line_longitude(self):
+        """Test calculate_true_solar_time with date line longitude (180th meridian).
+        
+        Tests that the function handles extreme longitude values at the
+        international date line (180°E or 180°W) correctly without crashing.
+        """
+        dt = datetime(2025, 6, 15, 12, 0, 0)
+        
+        # 180°E
+        true_solar_east = calculate_true_solar_time(dt, longitude=180.0, timezone_offset=8)
+        assert true_solar_east is not None
+        # Should produce a valid correction
+        assert true_solar_east != dt or abs((true_solar_east - dt).total_seconds()) > 0
+        
+        # 180°W  
+        true_solar_west = calculate_true_solar_time(dt, longitude=-180.0, timezone_offset=8)
+        assert true_solar_west is not None
+        assert true_solar_west != dt or abs((true_solar_west - dt).total_seconds()) > 0
 class TestZiweiDayOffset:
     """Test Late Zishi rule (day changes at 23:00 true solar)."""
     
