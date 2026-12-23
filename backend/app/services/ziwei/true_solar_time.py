@@ -11,8 +11,9 @@ MINUTES_PER_DEGREE = 4  # minutes per degree of longitude for calculation
 def equation_of_time(dt: datetime) -> float:
     """Calculate equation of time in minutes (NOAA Solar Calculator algorithm).
     
-    Returns the difference between apparent solar time and mean solar time.
-    Positive means sundial is ahead of clock.
+    Returns the difference between apparent solar time and mean solar time,
+    in minutes.  Positive means the sundial is ahead of the clock.
+    Typical range: approximately -14 to +16 minutes over the course of a year.
     """
     # Days since J2000.0 (2000-01-01 12:00 UTC)
     jd = _julian_day(dt)

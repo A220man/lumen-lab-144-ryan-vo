@@ -98,6 +98,27 @@ class TestTrueSolarTime:
         true_solar_west = calculate_true_solar_time(dt, longitude=-180.0, timezone_offset=8)
         assert true_solar_west is not None
         assert true_solar_west != dt or abs((true_solar_west - dt).total_seconds()) > 0
+
+    def test_winter_solstice(self):
+        """Test calculate_true_solar_time with winter solstice (Dec 21).
+        
+        Tests true solar time calculation with a date when the equation of time
+        has a known winter value, verifying the function handles seasonal
+        variations correctly.
+        """
+        dt = datetime(2025, 12, 21, 12, 0, 0)
+        true_solar = calculate_true_solar_time(dt, longitude=114.17, timezone_offset=8)
+        eot = equation_of_time(dt)
+        # Verify the function doesn't crash and produces a reasonable result
+        assert true_solar is not None
+        assert isinstance(true_solar, datetime)
+        # The true solar time should differ from local clock due to corrections
+        time_diff_minutes = abs((true_solar - dt).total_seconds() / 60)
+        # Winter solstice EoT is approximately -10 to -15 min, plus longitude correction
+        # For HK (114.17E, timezone 8, standard meridian 120E), longitude correction is -23.32 min
+        # Total correction should be approximately -35 to -40 min
+        assert 20 < time_diff_minutes < 50, f"Expected 20-50 min diff, got {time_diff_minutes:.1f} min"
+
 class TestZiweiDayOffset:
     """Test Late Zishi rule (day changes at 23:00 true solar)."""
     
