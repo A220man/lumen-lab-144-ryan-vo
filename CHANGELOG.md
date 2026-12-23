@@ -1,8 +1,19 @@
 # Changelog
 
-## 1.11.0 — work-in-progress checkpoint
+## 1.12.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.11.0 — work-in-progress checkpoint
+
+## 1.11.1 — work-in-progress checkpoint
+
+### Changed
+- Enhanced equation_of_time docstring with typical return value range
+- Added test_winter_solstice test for calculate_true_solar_time winter solstice calculation
+
+### Fixed
+- No behavioral changes; documentation and test coverage improvements
 
 ## 1.10.0 — work-in-progress checkpoint
 
