@@ -99,6 +99,27 @@ class TestTrueSolarTime:
         assert true_solar_west is not None
         assert true_solar_west != dt or abs((true_solar_west - dt).total_seconds()) > 0
 
+    def test_greenwich_longitude(self):
+        """Test calculate_true_solar_time with Greenwich meridian (longitude=0).
+        
+        Tests that the function handles the prime meridian correctly,
+        verifying the longitude correction is applied when the location
+        is not at the standard meridian for the timezone.
+        """
+        dt = datetime(2025, 6, 15, 12, 0, 0)
+        
+        # Greenwich meridian (0°), timezone offset 8 (standard meridian 120°E)
+        # Expected longitude correction: (0 - 120) * 4 = -480 minutes = -8 hours
+        true_solar = calculate_true_solar_time(dt, longitude=0.0, timezone_offset=8)
+        
+        # Should produce a correction (not just clock time)
+        assert true_solar is not None
+        assert isinstance(true_solar, datetime)
+        # The true solar time should differ from local clock due to longitude correction
+        # Approximately -8 hours + equation of time
+        time_diff_minutes = abs((true_solar - dt).total_seconds() / 60)
+        # With EoT ~ -0.5 min for this date, total should be ~ -480.5 min
+        assert 470 < time_diff_minutes < 500, f"Expected ~480 min correction, got {time_diff_minutes:.1f} min"
     def test_winter_solstice(self):
         """Test calculate_true_solar_time with winter solstice (Dec 21).
         
